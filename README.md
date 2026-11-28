@@ -1,2 +1,0 @@
-# sms
-school management system
