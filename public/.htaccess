@@ -1,0 +1,50 @@
+# =========================
+# SECURITY: BLOCK SENSITIVE FILES
+# =========================
+
+# Block .env explicitly
+Redirect 404 /.env
+
+<Files ".env">
+    Require all denied
+</Files>
+
+# Block Laravel sensitive files
+<FilesMatch "(artisan|composer\.json|composer\.lock|package\.json|webpack\.mix\.js|vite\.config\.js)">
+    Require all denied
+</FilesMatch>
+
+# Block hidden files (.git, .env backup, etc.)
+RedirectMatch 403 /\..*
+
+# =========================
+# LARAVEL CORE
+# =========================
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# =========================
+# EXTRA HARDENING
+# =========================
+
+Options -Indexes
